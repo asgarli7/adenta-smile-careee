@@ -1,1 +1,208 @@
 
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f3f7ff">
+<title>AdentA Smile Care</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f3f7ff;color:#192a43;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.app{max-width:460px;margin:auto;padding:25px 20px 100px}
+header{display:flex;align-items:center;justify-content:space-between;margin-bottom:35px}
+.brand{display:flex;align-items:center;gap:11px}
+.logo{width:45px;height:45px;background:#dfebff;border-radius:16px;display:grid;place-items:center;font-size:24px}
+.brand strong{font-size:18px}
+.brand small{display:block;color:#8a9ab1;margin-top:3px}
+.avatar{background:#e1ecff;color:#377be9;border-radius:50%;width:40px;height:40px;display:grid;place-items:center}
+h1{font-size:28px;margin:0 0 9px;line-height:1.3}
+.sub{color:#8a99ad;font-size:14px;margin:0 0 25px}
+.card{background:white;border-radius:25px;padding:22px;margin-bottom:17px;box-shadow:0 8px 30px #254b8010}
+.hero{background:linear-gradient(145deg,#e4efff,#f8fbff)}
+.tag{color:#5285d1;font-size:11px;font-weight:800;letter-spacing:1px}
+.hero h2{font-size:23px;margin:13px 0 8px}
+.hero p{color:#8191a8;font-size:14px;line-height:1.5}
+button{border:0;font:inherit;cursor:pointer}
+.primary{background:#3479ed;color:white;border-radius:16px;padding:16px;width:100%;font-weight:700;margin-top:10px}
+.title{font-size:17px;font-weight:750;margin:25px 2px 13px}
+.muted{color:#8b99ac;font-size:13px}
+.progress{display:flex;align-items:center;gap:17px}
+.circle{width:67px;height:67px;border-radius:50%;background:conic-gradient(#4385f0 0deg,#e8eff8 0deg);display:grid;place-items:center}
+.circle span{background:white;border-radius:50%;width:55px;height:55px;display:grid;place-items:center;font-size:13px;font-weight:750}
+.screen{display:none}.screen.active{display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;border-top:1px solid #e8edf5;display:flex;justify-content:center;padding:12px 0 20px;backdrop-filter:blur(15px)}
+.navin{width:100%;max-width:460px;display:flex;justify-content:space-around}
+.nav button{background:none;color:#91a0b3;font-size:11px;display:grid;gap:5px;justify-items:center}
+.nav button span{font-size:21px}
+.nav button.active{color:#3479ed;font-weight:700}
+.timer{text-align:center;padding:25px 15px}
+.clock{width:215px;height:215px;margin:25px auto;border-radius:50%;background:conic-gradient(#3980ed 360deg,#e9f0fa 0deg);display:grid;place-items:center}
+.clockinner{width:195px;height:195px;background:white;border-radius:50%;display:grid;align-content:center}
+.time{font-size:43px;font-weight:800}
+.actions{display:flex;gap:10px;margin-top:20px}
+.secondary{flex:1;padding:14px;border-radius:14px;background:#eaf1fc;color:#3979d8;font-weight:700}
+.stage{display:flex;align-items:center;gap:12px;background:#f5f8fd;padding:14px;border-radius:15px;margin-top:9px}
+.stage.active{border:1px solid #82adf0;background:#f0f6ff}
+.stage span{margin-left:auto;color:#8b99ac;font-size:12px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stat{background:white;border-radius:20px;padding:20px}
+.stat strong{display:block;font-size:27px;margin-top:9px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div class="brand">
+  <div class="logo">🦷</div>
+  <div><strong>AdentA</strong><small>Smile Care</small></div>
+ </div>
+ <div class="avatar">A</div>
+</header>
+
+<section id="home" class="screen active">
+ <h1>Salam! 👋<br>Gülümsəməyə hazırsan?</h1>
+ <p class="sub">Bu gün dişlərinə qulluq etməyi unutma.</p>
+ <div class="card hero">
+  <div class="tag">GÜNLÜK QULLUQ</div>
+  <h2>Sağlam gülüş üçün 2 dəqiqə</h2>
+  <p>Fırçalama taymerini başlat və mərhələləri izlə.</p>
+  <button class="primary" onclick="openPage('brush')">Fırçalamağa başla →</button>
+ </div>
+ <div class="title">Bugünkü irəliləyiş</div>
+ <div class="card progress">
+  <div class="circle" id="circle"><span id="percent">0%</span></div>
+  <div><b>Gündəlik məqsəd</b><p class="muted" id="progressText">0 / 2 seans tamamlandı</p></div>
+ </div>
+ <div class="title">Xatırlatmalar</div>
+ <div class="card">🌤 <b>Səhər</b><p class="muted">Saat 08:00</p></div>
+ <div class="card">🌙 <b>Axşam</b><p class="muted">Saat 21:00</p></div>
+</section>
+
+<section id="brush" class="screen">
+ <h1>Fırçalama vaxtı</h1>
+ <p class="sub">Hər mərhələ 30 saniyə davam edir.</p>
+ <div class="card timer">
+  <div class="muted" id="stageNumber">Mərhələ 1 / 4</div>
+  <div class="clock" id="clock"><div class="clockinner">
+   <div class="time" id="time">02:00</div>
+   <div class="muted" id="status">HAZIRSAN?</div>
+  </div></div>
+  <h2 id="stageTitle">Yuxarı dişlər</h2>
+  <p class="muted" id="description">Yuxarı dişlərin ön və arxa səthlərini yumşaq hərəkətlərlə fırçala.</p>
+  <div class="actions">
+   <button class="secondary" id="start" onclick="toggle()">Başlat</button>
+   <button class="secondary" onclick="reset()">Sıfırla</button>
+  </div>
+ </div>
+ <div class="title">Mərhələlər</div>
+ <div id="stages"></div>
+</section>
+
+<section id="stats" class="screen">
+ <h1>Statistikalar</h1>
+ <p class="sub">Qulluq vərdişlərinin xülasəsi.</p>
+ <div class="stats">
+  <div class="stat"><span class="muted">Bu gün</span><strong id="today">0</strong><span class="muted">seans</span></div>
+  <div class="stat"><span class="muted">Ümumi</span><strong id="total">0</strong><span class="muted">seans</span></div>
+  <div class="stat"><span class="muted">Vaxt</span><strong id="minutes">0</strong><span class="muted">dəqiqə</span></div>
+  <div class="stat"><span class="muted">Məqsəd</span><strong>2×</strong><span class="muted">gündəlik</span></div>
+ </div>
+</section>
+
+<section id="settings" class="screen">
+ <h1>Tənzimləmələr</h1>
+ <p class="sub">AdentA Smile Care</p>
+ <div class="card">
+  <p>🦷 Sağlam gülüş, hər gün.</p>
+  <p class="muted">Versiya 1.0</p>
+  <p class="muted">Dil: Azərbaycan dili</p>
+ </div>
+</section>
+</div>
+
+<nav class="nav"><div class="navin">
+ <button class="active" data-page="home" onclick="openPage('home')"><span>⌂</span>Ana səhifə</button>
+ <button data-page="brush" onclick="openPage('brush')"><span>🪥</span>Fırçalama</button>
+ <button data-page="stats" onclick="openPage('stats')"><span>▥</span>Statistika</button>
+ <button data-page="settings" onclick="openPage('settings')"><span>⚙</span>Ayarlar</button>
+</div></nav>
+
+<script>
+const parts=[
+ ["Yuxarı dişlər","Yuxarı dişlərin ön və arxa səthlərini yumşaq hərəkətlərlə fırçala.","😁"],
+ ["Aşağı dişlər","Aşağı dişlərin ön və arxa səthlərini diqqətlə fırçala.","🦷"],
+ ["Çeynəmə səthləri","Dişlərin çeynəmə səthlərini yumşaq hərəkətlərlə təmizlə.","✨"],
+ ["Dil və son yoxlama","Dilin səthini də yüngülcə təmizlə.","🌿"]
+];
+let seconds=120,part=0,interval=null;
+let total=Number(localStorage.getItem("smileTotal")||0);
+let today=Number(localStorage.getItem("smileToday")||0);
+const el=id=>document.getElementById(id);
+
+function openPage(id){
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ el(id).classList.add("active");
+ document.querySelectorAll(".nav button").forEach(x=>x.classList.toggle("active",x.dataset.page===id));
+ updateStats();
+}
+function renderParts(){
+ el("stages").innerHTML=parts.map((p,i)=>`<div class="stage ${i===part?'active':''}"><b>${p[2]}</b>${p[0]}<span>${i<part?'✓':'30 san.'}</span></div>`).join("");
+}
+function update(){
+ el("time").textContent=String(Math.floor(seconds/60)).padStart(2,"0")+":"+String(seconds%60).padStart(2,"0");
+ el("stageNumber").textContent="Mərhələ "+(part+1)+" / 4";
+ el("stageTitle").textContent=parts[part][0];
+ el("description").textContent=parts[part][1];
+ el("start").textContent=interval?"Dayandır":"Davam et";
+ el("status").textContent=interval?"DAVAM EDİR":"HAZIRSAN?";
+ let deg=(120-seconds)*3;
+ el("clock").style.background=`conic-gradient(#3980ed ${deg}deg,#e9f0fa ${deg}deg)`;
+ renderParts();
+}
+function toggle(){
+ if(interval){clearInterval(interval);interval=null;update();return}
+ if(seconds<=0)return;
+ interval=setInterval(()=>{
+  seconds--;
+  part=Math.min(3,Math.floor((120-seconds)/30));
+  update();
+  if(seconds===0)finish();
+ },1000);
+ update();
+}
+function reset(){
+ clearInterval(interval);interval=null;seconds=120;part=0;
+ el("start").onclick=toggle;
+ update();
+}
+function finish(){
+ clearInterval(interval);interval=null;
+ total++;today++;
+ localStorage.setItem("smileTotal",total);
+ localStorage.setItem("smileToday",today);
+ el("status").textContent="TAMAMLANDI!";
+ el("stageTitle").textContent="Əla iş! 🎉";
+ el("description").textContent="Fırçalama seansını tamamladın!";
+ el("start").textContent="Yenidən başla";
+ el("start").onclick=()=>{reset();toggle()};
+ updateStats();progress();
+}
+function progress(){
+ let pct=Math.min(100,today/2*100);
+ el("percent").textContent=pct+"%";
+ el("progressText").textContent=today+" / 2 seans tamamlandı";
+ el("circle").style.background=`conic-gradient(#4385f0 ${pct*3.6}deg,#e8eff8 0deg)`;
+}
+function updateStats(){
+ el("today").textContent=today;
+ el("total").textContent=total;
+ el("minutes").textContent=today*2;
+ progress();
+}
+update();updateStats();
+</script>
+</body>
+</html>
+
+
